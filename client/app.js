@@ -257,15 +257,15 @@ function setupSocketEvents() {
     renderDiscoveryRooms(rooms);
   });
 
-  socket.on('player_joined', ({ room }) => {
-    renderLobby(room);
-    showToast(`${room.players[room.players.length - 1].name} joined!`);
-  });
+ socket.on('player_joined', ({ room }) => {
+  renderLobby(room);
+  showToast(`${room.players[room.players.length - 1].name} 加入了房间！`);
+});
 
-  socket.on('player_disconnected', ({ name }) => {
-    showToast(`${name} disconnected`, 'error');
-    addLogEntry(`${name} disconnected`);
-  });
+socket.on('player_disconnected', ({ name }) => {
+  showToast(`${name} 已断开连接`, 'error');
+  addLogEntry(`${name} 已断开连接`);
+});
 
   socket.on('game_started', ({ gameState: gs, playerColors }) => {
     gameState = gs;
@@ -275,7 +275,7 @@ function setupSocketEvents() {
     renderGameUI();
     drawBoard(gs);
     startTimerBar();
-    addLogEntry('Game started!');
+    addLogEntry('游戏开始！');
   });
 
   socket.on('game_state', (gs) => {
@@ -372,7 +372,7 @@ function stopRoomDiscovery() {
 function renderDiscoveryRooms(rooms) {
   const container = document.getElementById('rooms-list');
   if (rooms.length === 0) {
-    container.innerHTML = '<div class="rooms-empty">No active rooms found. Host one!</div>';
+    container.innerHTML = '<div class="rooms-empty">暂无可加入的房间，快来创建一个吧！</div>';
     return;
   }
 
@@ -382,8 +382,8 @@ function renderDiscoveryRooms(rooms) {
     item.className = 'room-item';
     item.innerHTML = `
       <div class="room-info">
-        <div class="room-host">${escHtml(r.host)}'s Room</div>
-        <div class="room-meta">Code: <span class="room-id">${r.id}</span></div>
+        <div class="room-host">${escHtml(r.host)} 的房间</div>
+<div class="room-meta">房间号：<span class="room-id">${r.id}</span></div>
       </div>
       <div class="room-players-count">${r.players} / ${r.maxPlayers}</div>
     `;
@@ -404,7 +404,7 @@ function renderLobby(room) {
 
   const grid = document.getElementById('lobby-players');
   grid.innerHTML = '';
-  const colorNames = ['Red', 'Blue', 'Green', 'Yellow'];
+  const colorNames = ['红色', '蓝色', '绿色', '黄色'];
   const colorHex = ['#ff3333', '#3366ff', '#22cc66', '#ffcc00'];
 
   const max = room.maxPlayers || 4;
@@ -416,7 +416,7 @@ function renderLobby(room) {
     slot.innerHTML = `
       <div class="slot-color" style="background:${colorHex[i]}"></div>
       <div class="slot-name">${player ? (isBot ? '🤖 ' : '') + player.name : '—'}</div>
-      <div class="slot-status">${player ? colorNames[i] : 'Waiting...'}</div>
+      <div class="slot-status">${player ? colorNames[i] : '等待加入...'}</div>
     `;
     grid.appendChild(slot);
   }
@@ -459,7 +459,9 @@ function renderGameUI() {
   // Turn banner
   const cp = gameState.players.find(p => p.color === gameState.currentTurn);
   const cpBot = cp && cp.type === 'bot';
-  const turnText = cp ? `${cpBot ? '🤖 ' : ''}${cp.name}${cp.color === myColor ? ' (You)' : ''}'s Turn` : '...';
+  const turnText = cp
+  ? `${cpBot ? '🤖 ' : ''}${cp.name}${cp.color === myColor ? '（你）' : ''}的回合`
+  : '等待中...';
   const turnEl = document.getElementById('turn-text');
   turnEl.textContent = turnText;
   turnEl.style.color = COLOR_LIGHT[gameState.currentTurn] || '#fff';
@@ -488,8 +490,8 @@ function updateRollButton() {
   const isMyTurn = gameState && gameState.currentTurn === myColor;
   const canRoll = isMyTurn && !gameState.diceRolled;
   btn.disabled = !canRoll;
-  btn.textContent = !isMyTurn ? "Waiting..." :
-    gameState.diceRolled ? "Select Token" : "Roll Dice";
+  btn.textContent = !isMyTurn ? "等待对手..." :
+  gameState.diceRolled ? "请选择棋子" : "🎲 掷骰子";
 }
 
 // =====================================================================
@@ -956,7 +958,7 @@ function addLogEntry(text) {
 function showWinnerScreen(rankings) {
   showScreen('winner');
   const first = rankings[0];
-  document.getElementById('winner-title').textContent = 'WINNER!';
+  document.getElementById('winner-title').textContent = '恭喜获胜!';
   document.getElementById('winner-name').textContent = `🎉 ${first.name}`;
   document.getElementById('winner-name').style.color = COLOR_LIGHT[first.color] || '#fff';
 
