@@ -1,128 +1,165 @@
+
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ludo King — Multiplayer</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎲</text></svg>">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>hello飞行棋 — 多人联机</title>
+
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎲</text></svg>">
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Cinzel:wght@400;700;900&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-<!-- NAME ENTRY SCREEN -->
+<!-- 昵称输入界面 -->
 <div id="screen-name" class="screen active">
   <div class="glass-bg"></div>
+
   <div class="name-content">
     <div class="logo-wrap">
       <h1 class="logo-title">🎲 hello飞行棋 🎲</h1>
       <p class="logo-sub">优质多人游戏体验</p>
     </div>
+
     <div class="glass-card name-card">
       <div class="input-group">
-        <label>CHOOSE YOUR NICKNAME</label>
-        <input type="text" id="player-name" placeholder="Name..." maxlength="20" autocomplete="off">
+        <label>请输入你的游戏昵称</label>
+        <input type="text" id="player-name" placeholder="请输入昵称..." maxlength="20" autocomplete="off">
       </div>
-      <button class="btn btn-primary btn-wide" id="btn-next">START GAME →</button>
+
+      <button class="btn btn-primary btn-wide" id="btn-next">开始游戏 →</button>
     </div>
+
     <div class="home-footer">
-      Premium Ludo Experience
-      <span class="siva-credit">Created with 🎲 by Siva</span>
+      优质飞行棋游戏体验
+      <span class="siva-credit">🎲 由 Siva 精心制作</span>
     </div>
   </div>
 </div>
 
-<!-- ROOM DISCOVERY SCREEN -->
+<!-- 房间大厅界面 -->
 <div id="screen-discovery" class="screen">
   <div class="glass-bg"></div>
+
   <div class="discovery-content">
     <div class="discovery-header">
-      <div class="user-greeting">Welcome, <span id="display-user-name">Player</span>!</div>
-      <button class="btn btn-ghost btn-sm" id="btn-change-name">Edit Name</button>
+      <div class="user-greeting">
+        欢迎回来，<span id="display-user-name">玩家</span>！
+      </div>
+
+      <button class="btn btn-ghost btn-sm" id="btn-change-name">修改昵称</button>
     </div>
-    
+
     <div class="discovery-grid">
+
       <div class="discovery-main">
-        <h2 class="section-title">🌐 Available Rooms</h2>
+        <h2 class="section-title">🌐 当前房间</h2>
+
         <div class="rooms-list-container">
           <div id="rooms-list" class="rooms-list">
-            <div class="rooms-empty">Searching for nearby rooms...</div>
+            <div class="rooms-empty">正在搜索可加入的房间...</div>
           </div>
         </div>
       </div>
-      
+
       <div class="discovery-sidebar">
+
+        <!-- 创建房间 -->
         <div class="glass-card create-card">
-          <h3 class="card-title">Create New</h3>
-          <p class="card-desc">Start a room — play with friends or bots!</p>
+          <h3 class="card-title">创建房间</h3>
+          <p class="card-desc">创建一个房间，邀请好友或与机器人一起游戏！</p>
+
           <div class="create-options">
-            <label class="option-label">Players</label>
+            <label class="option-label">选择玩家人数</label>
+
             <div class="player-count-selector" id="player-count-selector">
-              <button class="count-btn" data-count="2">2</button>
-              <button class="count-btn active" data-count="4">4</button>
+              <button class="count-btn" data-count="2">2人</button>
+              <button class="count-btn active" data-count="4">4人</button>
             </div>
-            <label class="option-label">Include Bots?</label>
+
+            <label class="option-label">是否添加机器人？</label>
+
             <div class="bot-toggle-row">
-              <button class="toggle-btn active" id="bot-toggle-yes" data-bot="yes">🤖 Yes</button>
-              <button class="toggle-btn" id="bot-toggle-no" data-bot="no">👥 No</button>
+              <button class="toggle-btn active" id="bot-toggle-yes" data-bot="yes">🤖 是</button>
+              <button class="toggle-btn" id="bot-toggle-no" data-bot="no">👥 否</button>
             </div>
           </div>
-          <button class="btn btn-primary btn-wide" id="btn-create">🏠 Host Room</button>
+
+          <button class="btn btn-primary btn-wide" id="btn-create">🏠 创建房间</button>
         </div>
-        
+
+        <!-- 加入房间 -->
         <div class="glass-card join-card">
-          <h3 class="card-title">Direct Join</h3>
+          <h3 class="card-title">加入房间</h3>
+
           <div class="join-row">
-            <input type="text" id="room-code" placeholder="CODE" maxlength="6" class="code-input">
-            <button class="btn btn-secondary" id="btn-join">Join</button>
+            <input type="text" id="room-code" placeholder="请输入房间号码" maxlength="6" class="code-input">
+            <button class="btn btn-secondary" id="btn-join">加入</button>
           </div>
         </div>
+
       </div>
     </div>
+
     <div class="home-footer">
-      Select a room to join or host a new one
-      <span class="siva-credit">Created with 🎲 by Siva</span>
+      选择一个房间加入，或创建属于你的房间
+      <span class="siva-credit">🎲 由 Siva 精心制作</span>
     </div>
   </div>
 </div>
 
-<!-- LOBBY SCREEN -->
+<!-- 房间等待界面 -->
 <div id="screen-lobby" class="screen">
   <div class="lobby-bg"></div>
+
   <div class="lobby-content">
-    <h2 class="lobby-title">🎯 Game Lobby</h2>
+    <h2 class="lobby-title">🎯 游戏房间</h2>
+
     <div class="room-code-display">
-      <span>Room Code:</span>
+      <span>房间号码：</span>
       <strong id="lobby-room-id">------</strong>
-      <button class="btn-copy" id="btn-copy-code" title="Copy code">📋</button>
+      <button class="btn-copy" id="btn-copy-code" title="复制房间号码">📋</button>
     </div>
+
     <div class="players-grid" id="lobby-players"></div>
-    <div class="lobby-status" id="lobby-status">Waiting for players...</div>
+
+    <div class="lobby-status" id="lobby-status">正在等待其他玩家加入...</div>
+
     <div class="lobby-btns">
-      <button class="btn btn-primary" id="btn-start" style="display:none">▶ Start Game</button>
-      <button class="btn btn-ghost" id="btn-leave-lobby">← Leave</button>
+      <button class="btn btn-primary" id="btn-start" style="display:none">▶ 开始游戏</button>
+      <button class="btn btn-ghost" id="btn-leave-lobby">← 离开房间</button>
     </div>
+
     <div class="home-footer">
-      <span class="siva-credit">Created with 🎲 by Siva</span>
+      <span class="siva-credit">🎲 由 Siva 精心制作</span>
     </div>
   </div>
 </div>
 
-<!-- GAME SCREEN -->
+<!-- 游戏界面 -->
 <div id="screen-game" class="screen">
   <div class="game-layout">
-    <!-- Left sidebar: players + chat -->
+
+    <!-- 左侧：玩家信息和聊天 -->
     <div class="sidebar-left">
       <div class="player-panels" id="player-panels"></div>
+
       <div class="chat-box">
-        <div class="chat-title">💬 Chat</div>
+        <div class="chat-title">💬 游戏聊天</div>
+
         <div class="chat-messages" id="chat-messages"></div>
+
         <div class="chat-input-row">
-          <input type="text" id="chat-input" placeholder="Message..." maxlength="200">
+          <input type="text" id="chat-input" placeholder="输入聊天内容..." maxlength="200">
           <button id="btn-send-chat">➤</button>
         </div>
+
         <div class="emoji-bar">
           <span class="emoji-btn" data-emoji="😂">😂</span>
           <span class="emoji-btn" data-emoji="🎉">🎉</span>
@@ -135,59 +172,77 @@
       </div>
     </div>
 
-    <!-- Center: board -->
+    <!-- 中间：游戏棋盘 -->
     <div class="board-area">
+
       <div class="turn-banner" id="turn-banner">
-        <span id="turn-text">--'s Turn</span>
-        <div class="timer-bar-wrap"><div class="timer-bar" id="timer-bar"></div></div>
+        <span id="turn-text">等待玩家行动</span>
+        <div class="timer-bar-wrap">
+          <div class="timer-bar" id="timer-bar"></div>
+        </div>
       </div>
+
       <canvas id="ludo-board" width="560" height="560"></canvas>
+
       <div class="dice-area">
         <div class="dice-container" id="dice-container">
           <div class="dice" id="dice">🎲</div>
         </div>
-        <button class="btn btn-roll" id="btn-roll">Roll Dice</button>
+
+        <button class="btn btn-roll" id="btn-roll">🎲 掷骰子</button>
       </div>
     </div>
 
-    <!-- Right sidebar: game info -->
+    <!-- 右侧：游戏信息 -->
     <div class="sidebar-right">
+
       <div class="game-info-card">
-        <div class="info-title">🎮 Game</div>
+        <div class="info-title">🎮 游戏信息</div>
         <div id="game-info-content"></div>
       </div>
+
       <div class="game-log">
-        <div class="info-title">📋 Log</div>
+        <div class="info-title">📋 游戏记录</div>
         <div class="log-messages" id="log-messages"></div>
       </div>
+
     </div>
   </div>
 
-  <!-- Floating emoji reactions -->
+  <!-- 玩家表情互动 -->
   <div id="emoji-reactions"></div>
-  
-  <button id="btn-leave-game" class="btn-leave-game">QUIT GAME</button>
+
+  <button id="btn-leave-game" class="btn-leave-game">退出游戏</button>
 </div>
 
-<!-- WINNER SCREEN -->
+<!-- 胜利结算界面 -->
 <div id="screen-winner" class="screen">
   <div class="winner-bg"></div>
+
   <div class="winner-content">
     <div class="trophy-wrap">🏆</div>
-    <h2 class="winner-title" id="winner-title">WINNER!</h2>
+
+    <h2 class="winner-title" id="winner-title">恭喜获胜！</h2>
+
     <div class="winner-name" id="winner-name"></div>
+
     <div class="rankings-list" id="rankings-list"></div>
+
     <div class="winner-btns">
-      <button class="btn btn-primary" id="btn-restart">🔄 Play Again</button>
-      <button class="btn btn-ghost" id="btn-home">🏠 Home</button>
+      <button class="btn btn-primary" id="btn-restart">🔄 再玩一局</button>
+      <button class="btn btn-ghost" id="btn-home">🏠 返回大厅</button>
     </div>
   </div>
 </div>
 
-<!-- Toast notification -->
+<!-- 消息提示 -->
 <div id="toast" class="toast"></div>
 
+<!-- 多人联机 -->
 <script src="https://cdn.socket.io/4.6.1/socket.io.min.js"></script>
+
+<!-- 游戏逻辑 -->
 <script src="app.js"></script>
+
 </body>
 </html>
